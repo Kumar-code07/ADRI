@@ -1,0 +1,230 @@
+[
+  {
+    "id": "araria",
+    "name": "Araria",
+    "sourceName": "Araria",
+    "code": "7"
+  },
+  {
+    "id": "arwal",
+    "name": "Arwal",
+    "sourceName": "Arwal",
+    "code": "38"
+  },
+  {
+    "id": "aurangabad",
+    "name": "Aurangabad",
+    "sourceName": "Aurangabad",
+    "code": "33"
+  },
+  {
+    "id": "banka",
+    "name": "Banka",
+    "sourceName": "Banka",
+    "code": "23"
+  },
+  {
+    "id": "begusarai",
+    "name": "Begusarai",
+    "sourceName": "Begusarai",
+    "code": "20"
+  },
+  {
+    "id": "bhagalpur",
+    "name": "Bhagalpur",
+    "sourceName": "Bhagalpur",
+    "code": "22"
+  },
+  {
+    "id": "bhojpur",
+    "name": "Bhojpur",
+    "sourceName": "Bhojpur",
+    "code": "29"
+  },
+  {
+    "id": "buxar",
+    "name": "Buxar",
+    "sourceName": "Buxar",
+    "code": "30"
+  },
+  {
+    "id": "darbhanga",
+    "name": "Darbhanga",
+    "sourceName": "Darbhanga",
+    "code": "13"
+  },
+  {
+    "id": "east-champaran",
+    "name": "East Champaran",
+    "sourceName": "Purba Champaran",
+    "code": "2"
+  },
+  {
+    "id": "gaya",
+    "name": "Gaya",
+    "sourceName": "Gaya",
+    "code": "34"
+  },
+  {
+    "id": "gopalganj",
+    "name": "Gopalganj",
+    "sourceName": "Gopalganj",
+    "code": "15"
+  },
+  {
+    "id": "jamui",
+    "name": "Jamui",
+    "sourceName": "Jamui",
+    "code": "36"
+  },
+  {
+    "id": "jehanabad",
+    "name": "Jehanabad",
+    "sourceName": "Jehanabad",
+    "code": "37"
+  },
+  {
+    "id": "kaimur",
+    "name": "Kaimur",
+    "sourceName": "Kaimur (bhabua)",
+    "code": "31"
+  },
+  {
+    "id": "katihar",
+    "name": "Katihar",
+    "sourceName": "Katihar",
+    "code": "10"
+  },
+  {
+    "id": "khagaria",
+    "name": "Khagaria",
+    "sourceName": "Khagaria",
+    "code": "21"
+  },
+  {
+    "id": "kishanganj",
+    "name": "Kishanganj",
+    "sourceName": "Kishanganj",
+    "code": "8"
+  },
+  {
+    "id": "lakhisarai",
+    "name": "Lakhisarai",
+    "sourceName": "Lakhisarai",
+    "code": "25"
+  },
+  {
+    "id": "madhepura",
+    "name": "Madhepura",
+    "sourceName": "Madhepura",
+    "code": "11"
+  },
+  {
+    "id": "madhubani",
+    "name": "Madhubani",
+    "sourceName": "Madhubani",
+    "code": "5"
+  },
+  {
+    "id": "munger",
+    "name": "Munger",
+    "sourceName": "Munger",
+    "code": "24"
+  },
+  {
+    "id": "muzaffarpur",
+    "name": "Muzaffarpur",
+    "sourceName": "Muzaffarpur",
+    "code": "14"
+  },
+  {
+    "id": "nalanda",
+    "name": "Nalanda",
+    "sourceName": "Nalanda",
+    "code": "27"
+  },
+  {
+    "id": "nawada",
+    "name": "Nawada",
+    "sourceName": "Nawada",
+    "code": "35"
+  },
+  {
+    "id": "patna",
+    "name": "Patna",
+    "sourceName": "Patna",
+    "code": "28"
+  },
+  {
+    "id": "purnia",
+    "name": "Purnia",
+    "sourceName": "Purnia",
+    "code": "9"
+  },
+  {
+    "id": "rohtas",
+    "name": "Rohtas",
+    "sourceName": "Rohtas",
+    "code": "32"
+  },
+  {
+    "id": "saharsa",
+    "name": "Saharsa",
+    "sourceName": "Saharsa",
+    "code": "12"
+  },
+  {
+    "id": "samastipur",
+    "name": "Samastipur",
+    "sourceName": "Samastipur",
+    "code": "19"
+  },
+  {
+    "id": "saran",
+    "name": "Saran",
+    "sourceName": "Saran (chhapra)",
+    "code": "17"
+  },
+  {
+    "id": "sheikhpura",
+    "name": "Sheikhpura",
+    "sourceName": "Sheikhpura",
+    "code": "26"
+  },
+  {
+    "id": "sheohar",
+    "name": "Sheohar",
+    "sourceName": "Sheohar",
+    "code": "3"
+  },
+  {
+    "id": "sitamarhi",
+    "name": "Sitamarhi",
+    "sourceName": "Sitamarhi",
+    "code": "4"
+  },
+  {
+    "id": "siwan",
+    "name": "Siwan",
+    "sourceName": "Siwan",
+    "code": "16"
+  },
+  {
+    "id": "supaul",
+    "name": "Supaul",
+    "sourceName": "Supaul",
+    "code": "6"
+  },
+  {
+    "id": "vaishali",
+    "name": "Vaishali",
+    "sourceName": "Vaishali",
+    "code": "18"
+  },
+  {
+    "id": "west-champaran",
+    "name": "West Champaran",
+    "sourceName": "Pashchim Champaran",
+    "code": "1"
+  }
+]
