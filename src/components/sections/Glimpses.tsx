@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils";
 
 export function Glimpses() {
   return (
-    <section className="border-t border-line bg-ivory-deep/50 py-section" aria-labelledby="glimpses-title">
+    <section
+      className="border-t border-line bg-ivory-deep/50 py-section"
+      aria-labelledby="glimpses-title"
+    >
       <Container>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -18,7 +21,9 @@ export function Glimpses() {
             <h2 id="glimpses-title" className="mt-3 text-display-md">
               Glimpses from ADRI
             </h2>
-            <p className="mt-2 text-sm text-slate">Research · Fieldwork · Events · Community</p>
+            <p className="mt-2 text-sm text-slate">
+              Research · Fieldwork · Events · Community
+            </p>
           </div>
           <Link
             href="/gallery"
@@ -49,7 +54,12 @@ export function Glimpses() {
                   <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-sm">
                     {item.category}
                   </span>
-                  <p className={cn("mt-2 font-serif font-semibold text-white", i === 0 ? "text-xl" : "text-sm")}>
+                  <p
+                    className={cn(
+                      "mt-2 font-serif font-semibold text-white",
+                      i === 0 ? "text-xl" : "text-sm",
+                    )}
+                  >
                     {item.title}
                   </p>
                   <p className="text-xs text-navy-100/80">{item.meta}</p>
