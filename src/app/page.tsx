@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { CentresStrip } from "@/components/sections/CentresStrip";
 import { AboutTeaser } from "@/components/sections/AboutTeaser";
+import { FocusAreas } from "@/components/sections/FocusAreas";
 import { ImpactDashboard } from "@/components/sections/ImpactDashboard";
 import { WhereWeWork } from "@/components/sections/WhereWeWork";
 import { FeaturedResearch } from "@/components/sections/FeaturedResearch";
@@ -17,13 +18,14 @@ export default function HomePage() {
       <Hero />
       {/* <CentresStrip /> */}
       <AboutTeaser />
+      <FocusAreas />
       <ImpactDashboard />
-      <WhereWeWork />
       <FeaturedResearch />
+      <WhereWeWork />
       <LatestPublications />
       <Spotlight />
       <Events />
-      <Glimpses />
+      {/* <Glimpses /> */}
       <WorkWithUs />
       <Newsletter />
     </>
