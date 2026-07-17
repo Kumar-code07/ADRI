@@ -25,9 +25,13 @@ export const NAV: NavItem[] = [
     href: "/about",
     children: [
       { label: "Our Story", href: "/about#story" },
+      { label: "ADRI Society", href: "/about/society" },
+      { label: "Board of Directors", href: "/about/board-of-directors" },
       { label: "Leadership", href: "/about#leadership" },
       { label: "People", href: "/people" },
       { label: "Committees", href: "/about#committees" },
+      { label: "Shaibal Gupta Memorial Lecture", href: "/about/memorial-lecture" },
+      { label: "Financial Information", href: "/about/financial-information" },
     ],
   },
   {
@@ -53,7 +57,18 @@ export const NAV: NavItem[] = [
       { label: "Institutional News", href: "/blogs?tag=Institutional+News" },
     ],
   },
-  { label: "Centres", href: "/centres" },
+  {
+    label: "Centres",
+    href: "/centres",
+    children: [
+      { label: "ADRI Patna", href: "/centres#adri-patna" },
+      { label: "CHP", href: "/centres#chp" },
+      { label: "CSEC", href: "/centres#csec" },
+      { label: "EIACP", href: "/centres#eiacp" },
+      { label: "CEPPF", href: "/centres#ceppf" },
+      { label: "JSS Patna", href: "/centres#jss-patna" },
+    ],
+  },
   { label: "Events", href: "/events" },
   { label: "Contact", href: "/contact" },
 ];
@@ -84,8 +99,8 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Publications", href: "/research/publications" },
       { label: "Policy Briefs", href: "/research/policy-briefs" },
-      { label: "Events", href: "/events" },
       { label: "Gallery", href: "/gallery" },
+      { label: "Verify Certificate", href: "/verify-certificate" },
     ],
   },
 ];
@@ -484,6 +499,129 @@ export const LEADERSHIP: Leader[] = [
     bio: "Oversees governance, operations and coordination across ADRI's research centres.",
   },
 ];
+
+/* ------------------------------------------------ About Us — sub-page content */
+/*
+ * Content below mirrors ADRI's current website (adriindia.org) as a faithful
+ * starting point; names, office-bearers and documents should be confirmed
+ * against ADRI's authoritative records before launch.
+ */
+
+// Shared sub-navigation for the About Us section (dropdown + sidebar).
+export const ABOUT_SUBNAV: NavChild[] = [
+  { label: "Overview", href: "/about" },
+  { label: "ADRI Society", href: "/about/society" },
+  { label: "Board of Directors", href: "/about/board-of-directors" },
+  { label: "Leadership", href: "/about#leadership" },
+  { label: "People", href: "/people" },
+  { label: "Committees", href: "/about#committees" },
+  { label: "Shaibal Gupta Memorial Lecture", href: "/about/memorial-lecture" },
+  { label: "Financial Information", href: "/about/financial-information" },
+];
+
+export const ADRI_SOCIETY = {
+  intro: [
+    "The Asian Development Research Institute (ADRI) was established and registered as a Society in 1991 by a group of social scientists. It is a non-profit civil society organisation dedicated to social science research, founded to emphasise research dimensions its founders felt were underexplored by existing institutions.",
+    "From its early-1990s beginnings, ADRI has grown to bring together professionals across economics, sociology, history, statistics, environment, education, public administration, management and information science.",
+  ],
+  objectives: [
+    "Conduct scholarly research with practical application to development at the individual, group and community levels.",
+    "Expand the research database and its use by engaging diverse stakeholders.",
+    "Present research findings in accessible, practical formats.",
+    "Place people at the centre of social science research, with full recognition of their dignity.",
+  ],
+  officeBearers: [
+    { name: "Shri Dilip Sinha", role: "Chairman" },
+    { name: "Dr. Ashmita Gupta", role: "Member-Secretary" },
+    { name: "Dr. Sunita Lalla", role: "Treasurer" },
+  ],
+};
+
+export interface BoardMember {
+  name: string;
+  role: string;
+}
+
+export const BOARD_OF_DIRECTORS = {
+  intro:
+    "ADRI's Board of Directors provides governance, strategic oversight and institutional accountability for the Society and its research centres.",
+  members: [
+    { name: "Shri Dilip Sinha", role: "Chairman" },
+    { name: "Dr. Sunita Lall", role: "Treasurer, ADRI Society, Patna" },
+    { name: "Dr. Ashmita Gupta", role: "Member-Secretary, ADRI" },
+    { name: "Shri Niraj Prakash", role: "Member" },
+    { name: "Dr. Govinda Bhattacharjee", role: "Member" },
+    { name: "Prof. Saket Saurabh", role: "Member" },
+    { name: "Dr. Sanjay Shrivastava", role: "Member" },
+  ] as BoardMember[],
+};
+
+export interface MemorialLecture {
+  number: string;
+  year: string;
+  date: string;
+  speaker: string;
+  affiliation: string;
+}
+
+export const MEMORIAL_LECTURE = {
+  intro:
+    "The Shaibal Gupta Memorial Lecture is ADRI's flagship annual lecture, instituted in memory of Dr. Shaibal Gupta, the institute's founder Member Secretary. It is held each year on 21 June.",
+  bio: "Dr. Shaibal Gupta (1953–2022) was an eminent economist and a leading commentator on Bihar's political economy and regional development. As ADRI's founder Member Secretary, he shaped the institute's identity as an independent, evidence-led research organisation. The memorial lecture invites distinguished scholars to reflect on development, governance and society — themes at the heart of his life's work.",
+  legacyEvent: { title: "Sharing Life and Legacy of Shaibal Gupta", date: "6 February 2021" },
+  lectures: [
+    {
+      number: "Third",
+      year: "2023",
+      date: "21 June 2023",
+      speaker: "Prof. Pratap Bhanu Mehta",
+      affiliation:
+        "Laurence S. Rockefeller Visiting Professor, Princeton University; Senior Fellow, Centre for Policy Research, New Delhi",
+    },
+    {
+      number: "Second",
+      year: "2022",
+      date: "21 June 2022",
+      speaker: "Prof. Kaushik Basu",
+      affiliation: "Carl Marks Professor of International Studies, Cornell University, USA",
+    },
+    {
+      number: "First",
+      year: "2021",
+      date: "21 June 2021",
+      speaker: "Prof. Abhijit Vinayak Banerjee",
+      affiliation: "Nobel Laureate; Ford Foundation International Professor of Economics, MIT",
+    },
+  ] as MemorialLecture[],
+};
+
+export interface FinancialGroup {
+  title: string;
+  note: string;
+  items: string[];
+}
+
+export const FINANCIAL_INFORMATION = {
+  intro:
+    "In keeping with its commitment to transparency, ADRI publishes its audited accounts and statutory disclosures. ADRI's research is supported by grants from partners including the Bill & Melinda Gates Foundation, the International Growth Centre, the Government of Bihar and the Government of India, among other local and international organisations.",
+  groups: [
+    {
+      title: "Annual Audit Reports",
+      note: "Audited accounts and activity reports",
+      items: ["2024–25", "2023–24", "2022–23", "2021–22", "2020–21", "2019–20", "2018–19", "2017–18"],
+    },
+    {
+      title: "FCRA Audited Accounts",
+      note: "Foreign Contribution (Regulation) Act statements",
+      items: ["2024–25", "2023–24", "2022–23", "2021–22", "2020–21", "2019–20", "2018–19", "2017–18"],
+    },
+    {
+      title: "FCRA Quarterly Receipts",
+      note: "Quarterly foreign-contribution receipts",
+      items: ["Jul–Sep 2022", "Apr–Jun 2022", "Jan–Mar 2022", "FY 2021 quarters", "FY 2020 quarters", "2016–2019 archive"],
+    },
+  ] as FinancialGroup[],
+};
 
 /* --------------------------------------------------------- Centres (detail) */
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ABOUT_STORY, LEADERSHIP, PEOPLE, IMPACT_STATS } from "@/lib/content";
+import { ABOUT_STORY, LEADERSHIP, PEOPLE, IMPACT_STATS, ABOUT_SUBNAV } from "@/lib/content";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -148,6 +148,26 @@ export default function AboutPage() {
               Detailed committee composition and terms of reference will be published here from ADRI&apos;s
               records.
             </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Explore more of About Us */}
+      <section className="border-t border-line bg-ivory-deep/50 py-section">
+        <Container>
+          <SectionHeading eyebrow="Explore" title="More about ADRI" />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {ABOUT_SUBNAV.filter((i) => i.href.startsWith("/about/")).map((item, idx) => (
+              <Reveal key={item.href} delay={idx * 60}>
+                <Link
+                  href={item.href}
+                  className="group flex h-full items-center justify-between gap-3 rounded-card border border-line bg-white p-5 shadow-card transition-all hover:-translate-y-1 hover:border-forest/30 hover:shadow-card-hover"
+                >
+                  <span className="font-serif text-lg font-semibold text-navy">{item.label}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate transition-transform group-hover:translate-x-0.5 group-hover:text-forest" aria-hidden />
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </Container>
       </section>

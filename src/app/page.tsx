@@ -4,6 +4,7 @@ import { AboutTeaser } from "@/components/sections/AboutTeaser";
 import { ImpactDashboard } from "@/components/sections/ImpactDashboard";
 import { WhereWeWork } from "@/components/sections/WhereWeWork";
 import { FeaturedResearch } from "@/components/sections/FeaturedResearch";
+import { LatestPublications } from "@/components/sections/LatestPublications";
 import { Spotlight } from "@/components/sections/Spotlight";
 import { Events } from "@/components/sections/Events";
 import { Glimpses } from "@/components/sections/Glimpses";
@@ -14,11 +15,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <CentresStrip />
+      {/* <CentresStrip /> */}
       <AboutTeaser />
       <ImpactDashboard />
       <WhereWeWork />
       <FeaturedResearch />
+      <LatestPublications />
       <Spotlight />
       <Events />
       <Glimpses />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, Briefcase, Users2, Newspaper } from "lucide-react";
+import Link from "next/link";
+import { MapPin, Phone, Mail, Briefcase, Users2, Newspaper, BadgeCheck, ArrowRight } from "lucide-react";
 import { CONTACT } from "@/lib/content";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -114,6 +115,28 @@ export default function ContactPage() {
                 <p className="mt-2 text-sm leading-relaxed text-slate">{w.desc}</p>
               </div>
             ))}
+          </div>
+
+          {/* Finished an internship? */}
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-card border border-forest/30 bg-forest-50 p-6 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest text-white">
+                <BadgeCheck className="h-6 w-6" aria-hidden />
+              </span>
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-navy">Completed an internship at ADRI?</h3>
+                <p className="mt-1 text-sm text-slate">
+                  Verify your certificate and download your copy using your certificate ID.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/verify-certificate"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-800"
+            >
+              Verify certificate
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
           </div>
         </div>
       </Container>
