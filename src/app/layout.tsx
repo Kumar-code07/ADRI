@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-// Self-hosted via next/font — no render-blocking external font requests.
-// Both are variable fonts loaded across their full weight range.
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-fraunces",
-  axes: ["opsz"],
-});
-
+// Inter across the whole site — self-hosted via next/font (no render-blocking
+// external font requests). Loaded as a variable font across its full weight range.
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
@@ -56,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={inter.variable}>
       <head>
         {/*
          * Mark the document as JS-capable before first paint. Scroll-reveal

@@ -1,4 +1,4 @@
-import type { Project } from "@/lib/research";
+import type { Project } from "@/lib/knowledge-repository";
 import { Pill } from "../ui/Pill";
 
 export function ProjectCard({ project }: { project: Project }) {

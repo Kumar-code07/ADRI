@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
-import type { Publication } from "@/lib/research";
+import type { Publication } from "@/lib/knowledge-repository";
 import { Pill } from "../ui/Pill";
 
 export function PublicationCard({ pub }: { pub: Publication }) {
   return (
     <Link
-      href={`/research/publications/${pub.id}`}
+      href={`/knowledge-repository/publications/${pub.id}`}
       className="group flex h-full flex-col rounded-card border border-line bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:border-forest/30 hover:shadow-card-hover"
     >
       <div className="flex items-center justify-between gap-3">

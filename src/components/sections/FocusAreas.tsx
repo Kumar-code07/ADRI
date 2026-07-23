@@ -2,7 +2,7 @@ import Link from "next/link";
 import {
   HeartPulse, Leaf, Landmark, Sprout, Wheat, GraduationCap, ArrowUpRight,
 } from "lucide-react";
-import { RESEARCH_AREAS } from "@/lib/research";
+import { RESEARCH_AREAS } from "@/lib/knowledge-repository";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
@@ -37,7 +37,7 @@ export function FocusAreas() {
             id="focus-areas-title"
             className="max-w-2xl"
           />
-          <Button href="/research#areas" variant="secondary" withArrow className="shrink-0">
+          <Button href="/knowledge-repository#areas" variant="secondary" withArrow className="shrink-0">
             Explore research areas
           </Button>
         </div>
@@ -48,7 +48,7 @@ export function FocusAreas() {
             return (
               <Reveal key={area.id} delay={i * 70}>
                 <Link
-                  href="/research#areas"
+                  href="/knowledge-repository#areas"
                   className="group flex h-full flex-col rounded-card border border-line bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:border-forest/30 hover:shadow-card-hover"
                 >
                   <div className="flex items-center justify-between">

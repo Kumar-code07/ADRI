@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Mail, MapPin, BookOpen } from "lucide-react";
 import { PEOPLE } from "@/lib/content";
-import { PUBLICATIONS } from "@/lib/research";
+import { PUBLICATIONS } from "@/lib/knowledge-repository";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Pill } from "@/components/ui/Pill";
@@ -81,7 +81,7 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
                   {relatedPubs.map((pub) => (
                     <li key={pub.id}>
                       <Link
-                        href={`/research/publications/${pub.id}`}
+                        href={`/knowledge-repository/publications/${pub.id}`}
                         className="group flex items-start gap-4 py-4"
                       >
                         <BookOpen className="mt-1 h-4 w-4 shrink-0 text-forest" aria-hidden />

@@ -10,6 +10,7 @@
 export interface NavChild {
   label: string;
   href: string;
+  children?: NavChild[];
 }
 export interface NavItem {
   label: string;
@@ -17,59 +18,70 @@ export interface NavItem {
   children?: NavChild[];
 }
 
-// Final information architecture (§3 of the brief).
+// Slim secondary bar above the primary nav (Site Map §1).
+export const SECONDARY_NAV = {
+  left: [{ label: "Major Achievements", href: "/achievements" }],
+  right: [
+    { label: "JSS Patna", href: "/centres/jss-patna" },
+    { label: "EIACP", href: "/centres/eiacp" },
+  ],
+};
+
+// Primary navigation — seven top-level items (Site Map §2).
 export const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   {
-    label: "About Us",
+    label: "About",
     href: "/about",
     children: [
       { label: "Our Story", href: "/about#story" },
-      { label: "ADRI Society", href: "/about/society" },
-      { label: "Board of Directors", href: "/about/board-of-directors" },
-      { label: "Leadership", href: "/about#leadership" },
-      { label: "People", href: "/people" },
-      { label: "Committees", href: "/about#committees" },
-      { label: "Shaibal Gupta Memorial Lecture", href: "/about/memorial-lecture" },
+      {
+        label: "Leadership",
+        href: "/about/leadership",
+        children: [
+          { label: "Board of Directors", href: "/about/board-of-directors" },
+          { label: "Committees", href: "/about#committees" },
+        ],
+      },
+      { label: "What We Do", href: "/about/what-we-do" },
       { label: "Financial Information", href: "/about/financial-information" },
     ],
   },
   {
-    label: "Research",
-    href: "/research",
+    label: "Knowledge Repository",
+    href: "/knowledge-repository",
     children: [
-      { label: "Research Areas", href: "/research#areas" },
-      { label: "Publications", href: "/research/publications" },
-      { label: "Policy Briefs", href: "/research/policy-briefs" },
-      { label: "Research Reports", href: "/research/reports" },
-      { label: "Working Papers", href: "/research/working-papers" },
-      { label: "Ongoing Projects", href: "/research/projects" },
-      { label: "Research Collaborations", href: "/research/collaborations" },
+      { label: "Publications", href: "/knowledge-repository/publications" },
+      { label: "Research Papers", href: "/knowledge-repository/research-papers" },
+      { label: "Reports", href: "/knowledge-repository/reports" },
+      { label: "Policy Briefs", href: "/knowledge-repository/policy-briefs" },
+      { label: "Knowledge Resources", href: "/knowledge-repository/knowledge-resources" },
+      {
+        label: "Archive",
+        href: "/knowledge-repository/archive",
+        children: [
+          { label: "ADRI Society", href: "/knowledge-repository/archive/society" },
+          {
+            label: "Shaibal Gupta Memorial Lecture",
+            href: "/knowledge-repository/archive/shaibal-gupta-memorial-lecture",
+          },
+        ],
+      },
+      { label: "Gallery", href: "/gallery" },
     ],
   },
   {
-    label: "Blogs",
-    href: "/blogs",
+    label: "People",
+    href: "/people",
     children: [
-      { label: "Expert Opinions", href: "/blogs?tag=Expert+Opinion" },
-      { label: "Policy Analysis", href: "/blogs?tag=Policy+Analysis" },
-      { label: "Field Experiences", href: "/blogs?tag=Field+Experience" },
-      { label: "Institutional News", href: "/blogs?tag=Institutional+News" },
-    ],
-  },
-  {
-    label: "Centres",
-    href: "/centres",
-    children: [
-      { label: "ADRI Patna", href: "/centres#adri-patna" },
-      { label: "CHP", href: "/centres#chp" },
-      { label: "CSEC", href: "/centres#csec" },
-      { label: "EIACP", href: "/centres#eiacp" },
-      { label: "CEPPF", href: "/centres#ceppf" },
-      { label: "JSS Patna", href: "/centres#jss-patna" },
+      { label: "Academic Staff", href: "/people?group=Academic+Staff" },
+      { label: "Administrative Staff", href: "/people?group=Administrative+Staff" },
+      { label: "Students", href: "/people?group=Students" },
+      { label: "Alumni", href: "/people?group=Alumni" },
     ],
   },
   { label: "Events", href: "/events" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -80,25 +92,25 @@ export const FOOTER_COLUMNS = [
     title: "About",
     links: [
       { label: "Our Story", href: "/about#story" },
-      { label: "Leadership", href: "/about#leadership" },
-      { label: "Impact", href: "/#impact" },
-      { label: "Careers", href: "/contact#careers" },
+      { label: "Leadership", href: "/about/leadership" },
+      { label: "What We Do", href: "/about/what-we-do" },
+      { label: "Financial Information", href: "/about/financial-information" },
     ],
   },
   {
-    title: "Research",
+    title: "Knowledge Repository",
     links: [
-      { label: "Health Systems", href: "/research#areas" },
-      { label: "Climate & Environment", href: "/research#areas" },
-      { label: "Governance", href: "/research#areas" },
-      { label: "Livelihoods", href: "/research#areas" },
+      { label: "Publications", href: "/knowledge-repository/publications" },
+      { label: "Research Papers", href: "/knowledge-repository/research-papers" },
+      { label: "Reports", href: "/knowledge-repository/reports" },
+      { label: "Policy Briefs", href: "/knowledge-repository/policy-briefs" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "Publications", href: "/research/publications" },
-      { label: "Policy Briefs", href: "/research/policy-briefs" },
+      { label: "Knowledge Resources", href: "/knowledge-repository/knowledge-resources" },
+      { label: "Archive", href: "/knowledge-repository/archive" },
       { label: "Gallery", href: "/gallery" },
       { label: "Verify Certificate", href: "/verify-certificate" },
     ],
@@ -150,8 +162,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Statewide field presence spanning development, agriculture, climate, health and livelihoods.",
     image: "/assets/old-site/hero-banner-2-dignitary-visit.jpg",
     imageAlt: "Dignitary visit at an ADRI event",
-    ctaLabel: "See where we work",
-    ctaHref: "/#where-we-work",
+    ctaLabel: "Explore our focus areas",
+    ctaHref: "/#focus-areas",
   },
   {
     eyebrow: "Latest Research",
@@ -160,8 +172,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Grounded studies that turn field data into practical recommendations for communities and policymakers.",
     image: "/assets/old-site/hero-banner-1-igc-economic-survey.jpg",
     imageAlt: "ADRI economic survey presentation",
-    ctaLabel: "Explore featured research",
-    ctaHref: "/#featured-research",
+    ctaLabel: "Explore the repository",
+    ctaHref: "/#knowledge-repository",
   },
   {
     eyebrow: "Conference",
@@ -180,7 +192,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const ANNOUNCEMENTS = [
   { label: "Internship Course: AI & Research Methods", href: "/events" },
   { label: "Research Associate Vacancy", href: "/contact#careers" },
-  { label: "New Policy Brief Released", href: "/research/policy-briefs" },
+  { label: "New Policy Brief Released", href: "/knowledge-repository/policy-briefs" },
 ];
 
 /* ------------------------------------------------------ Impact dashboard */
@@ -231,67 +243,6 @@ export const IMPACT_STATS: Stat[] = [
   },
 ];
 
-/* ------------------------------------------------------------------ Centres */
-
-export const CENTRES = [
-  { code: "AP", name: "ADRI Patna", href: "/centres#adri-patna" },
-  { code: "CHP", name: "CHP", href: "/centres#chp" },
-  { code: "CSEC", name: "CSEC", href: "/centres#csec" },
-  { code: "EIACP", name: "EIACP", href: "/centres#eiacp" },
-  { code: "CEPPF", name: "CEPPF", href: "/centres#ceppf" },
-  { code: "JSS", name: "JSS Patna", href: "/centres#jss-patna" },
-];
-
-/* -------------------------------------------------------- Featured research */
-
-export interface ResearchCard {
-  kind: "Silver Jubilee" | "Ongoing Project" | "Publication" | "Blog" | "Newsletter";
-  title: string;
-  meta: string;
-  cta: string;
-  href: string;
-  feature?: boolean;
-}
-
-export const FEATURED_RESEARCH: ResearchCard[] = [
-  {
-    kind: "Silver Jubilee",
-    title: "Celebrating 25 Years of ADRI",
-    meta: "Marking a quarter-century of evidence-led research and public policy engagement.",
-    cta: "Explore the journey",
-    href: "/about#story",
-    feature: true,
-  },
-  {
-    kind: "Ongoing Project",
-    title: "Climate Resilient Bihar",
-    meta: "New evidence and adaptation pathways for communities facing a changing climate.",
-    cta: "View project",
-    href: "/research/projects",
-  },
-  {
-    kind: "Publication",
-    title: "Air Quality in Bihar: Policy Brief",
-    meta: "Climate Change · ADRI Research Team · 2026",
-    cta: "Read publication",
-    href: "/research/policy-briefs",
-  },
-  {
-    kind: "Blog",
-    title: "Strengthening Bihar's Local Governance Systems",
-    meta: "A closer look at institutional reform and grassroots accountability.",
-    cta: "Read the blog",
-    href: "/blogs",
-  },
-  {
-    kind: "Newsletter",
-    title: "ADRI Quarterly Newsletter",
-    meta: "Research highlights, events and institutional updates in one place.",
-    cta: "Read newsletter",
-    href: "/research/publications",
-  },
-];
-
 /* ---------------------------------------------------------------- Spotlight */
 
 export interface SpotlightItem {
@@ -307,7 +258,7 @@ export const SPOTLIGHT: SpotlightItem[] = [
     title: "Institutional Dialogue with Bihar Government",
     description: "Evidence for policy: MoU signing and dialogue with state institutions.",
     cta: "Read publication",
-    href: "/research/publications",
+    href: "/knowledge-repository/publications",
     image: "/assets/old-site/event-bihar-govt-mou-signing.jpg",
   },
   {
@@ -321,28 +272,28 @@ export const SPOTLIGHT: SpotlightItem[] = [
     title: "Climate Resilient Villages",
     description: "Field-based learning on adaptation, resilience and community-centred planning.",
     cta: "View focus area",
-    href: "/research/projects",
+    href: "/#focus-areas",
     image: "/assets/old-site/event-climate-actions.jpg",
   },
   {
     title: "Public Health Systems",
     description: "Research insights on accessible, equitable and evidence-led public health.",
     cta: "View events",
-    href: "/research#areas",
+    href: "/#focus-areas",
     image: "/assets/old-site/event-healthcare-education-workshop.jpg",
   },
   {
     title: "International Research Collaboration",
     description: "Partnerships with institutions, government and civil society for development research.",
     cta: "See partners",
-    href: "/research/collaborations",
+    href: "/#sponsors",
     image: "/assets/old-site/event-iset-mou-roundtable-2018.jpg",
   },
   {
     title: "Knowledge Resources",
-    description: "Reports, policy briefs, books and working papers from ADRI's research centres.",
+    description: "Reports, policy briefs, books and research papers from ADRI's research centres.",
     cta: "Visit library",
-    href: "/research/publications",
+    href: "/knowledge-repository/knowledge-resources",
     image: "/assets/old-site/event-eiacp-medicinal-plants-book.jpg",
   },
 ];
@@ -397,6 +348,19 @@ export const GALLERY: GalleryItem[] = [
 
 /* ------------------------------------------------------------------- People */
 
+export type PeopleGroup =
+  | "Academic Staff"
+  | "Administrative Staff"
+  | "Students"
+  | "Alumni";
+
+export const PEOPLE_GROUPS: PeopleGroup[] = [
+  "Academic Staff",
+  "Administrative Staff",
+  "Students",
+  "Alumni",
+];
+
 export interface Person {
   id: string;
   name: string;
@@ -404,6 +368,7 @@ export interface Person {
   area: string;
   bio: string;
   email: string;
+  group: PeopleGroup;
 }
 
 export const PEOPLE: Person[] = [
@@ -414,6 +379,7 @@ export const PEOPLE: Person[] = [
     area: "Health Systems",
     bio: "Public health systems, service delivery, equity and health policy evaluation.",
     email: "profile@adriindia.org",
+    group: "Academic Staff",
   },
   {
     id: "ananya-singh",
@@ -422,6 +388,7 @@ export const PEOPLE: Person[] = [
     area: "Climate & Environment",
     bio: "Climate adaptation, environmental economics and resilience planning for rural Bihar.",
     email: "profile@adriindia.org",
+    group: "Academic Staff",
   },
   {
     id: "meera-prasad",
@@ -430,6 +397,7 @@ export const PEOPLE: Person[] = [
     area: "Governance",
     bio: "Institutional reform, local governance and grassroots accountability research.",
     email: "profile@adriindia.org",
+    group: "Academic Staff",
   },
   {
     id: "farhan-ali",
@@ -438,6 +406,61 @@ export const PEOPLE: Person[] = [
     area: "Livelihoods",
     bio: "Rural livelihoods, social protection and labour migration across the state.",
     email: "profile@adriindia.org",
+    group: "Academic Staff",
+  },
+  {
+    id: "sunita-lall",
+    name: "Sunita Lall",
+    role: "Administrative Officer",
+    area: "Operations",
+    bio: "Institutional operations, HR and coordination across ADRI's research centres.",
+    email: "profile@adriindia.org",
+    group: "Administrative Staff",
+  },
+  {
+    id: "arun-mishra",
+    name: "Arun Mishra",
+    role: "Finance & Accounts",
+    area: "Finance",
+    bio: "Financial management, grants administration and statutory compliance.",
+    email: "profile@adriindia.org",
+    group: "Administrative Staff",
+  },
+  {
+    id: "priya-sharma",
+    name: "Priya Sharma",
+    role: "Research Intern",
+    area: "Health Systems",
+    bio: "Doctoral researcher supporting public-health field studies and data analysis.",
+    email: "profile@adriindia.org",
+    group: "Students",
+  },
+  {
+    id: "rahul-verma",
+    name: "Rahul Verma",
+    role: "Research Intern",
+    area: "Climate & Environment",
+    bio: "Master's researcher contributing to climate-resilience field programmes.",
+    email: "profile@adriindia.org",
+    group: "Students",
+  },
+  {
+    id: "aisha-khan",
+    name: "Aisha Khan",
+    role: "Former Fellow",
+    area: "Governance",
+    bio: "ADRI alumna now working in public policy and municipal finance.",
+    email: "profile@adriindia.org",
+    group: "Alumni",
+  },
+  {
+    id: "vikram-das",
+    name: "Vikram Das",
+    role: "Former Research Associate",
+    area: "Livelihoods",
+    bio: "ADRI alumnus working on rural development and social-protection programmes.",
+    email: "profile@adriindia.org",
+    group: "Alumni",
   },
 ];
 
@@ -507,16 +530,49 @@ export const LEADERSHIP: Leader[] = [
  * against ADRI's authoritative records before launch.
  */
 
-// Shared sub-navigation for the About Us section (dropdown + sidebar).
+// Shared sub-navigation for the About section (sidebar on sub-pages).
 export const ABOUT_SUBNAV: NavChild[] = [
   { label: "Overview", href: "/about" },
-  { label: "ADRI Society", href: "/about/society" },
+  { label: "Leadership", href: "/about/leadership" },
   { label: "Board of Directors", href: "/about/board-of-directors" },
-  { label: "Leadership", href: "/about#leadership" },
-  { label: "People", href: "/people" },
   { label: "Committees", href: "/about#committees" },
-  { label: "Shaibal Gupta Memorial Lecture", href: "/about/memorial-lecture" },
+  { label: "What We Do", href: "/about/what-we-do" },
   { label: "Financial Information", href: "/about/financial-information" },
+];
+
+/* ---------------------------------------------------- About — What We Do */
+
+export interface ServiceCategory {
+  title: string;
+  description: string;
+  icon: "flask" | "scale" | "cpu" | "graduation";
+}
+
+export const WHAT_WE_DO: ServiceCategory[] = [
+  {
+    title: "Research & Evidence Generation",
+    description:
+      "Rigorous field research, surveys and evaluations that turn primary data into actionable evidence across development, health, climate and livelihoods.",
+    icon: "flask",
+  },
+  {
+    title: "Policy Advisory & Institutional Strengthening",
+    description:
+      "Working with governments and institutions to translate evidence into policy, strengthen public systems and build institutional capacity.",
+    icon: "scale",
+  },
+  {
+    title: "AI & Data Solutions",
+    description:
+      "Applying data science, analytics and AI methods to development problems — from survey tooling to decision-support and impact measurement.",
+    icon: "cpu",
+  },
+  {
+    title: "Capacity Building & Learning",
+    description:
+      "Training, internships and learning programmes that build research and analytical capacity among students, researchers and practitioners.",
+    icon: "graduation",
+  },
 ];
 
 export const ADRI_SOCIETY = {
@@ -633,30 +689,15 @@ export interface CentreDetail {
   description: string;
 }
 
+// Only JSS Patna and EIACP are surfaced in the new IA (secondary-bar links).
 export const CENTRES_DETAIL: CentreDetail[] = [
   {
-    id: "adri-patna",
-    code: "AP",
-    name: "ADRI Patna",
-    fullName: "ADRI Patna",
+    id: "jss-patna",
+    code: "JSS",
+    name: "JSS Patna",
+    fullName: "Jan Shikshan Sansthan, Patna",
     description:
-      "The institute's flagship centre, coordinating research across development, economics and public policy.",
-  },
-  {
-    id: "chp",
-    code: "CHP",
-    name: "CHP",
-    fullName: "Centre for Health Policy",
-    description:
-      "Research on public health systems, service delivery, equity and health-policy evaluation.",
-  },
-  {
-    id: "csec",
-    code: "CSEC",
-    name: "CSEC",
-    fullName: "Centre for Studies on Environment and Climate",
-    description:
-      "Studies on environment, climate resilience, river systems and sustainable development.",
+      "Skill development, vocational training and adult education for underserved communities across Bihar.",
   },
   {
     id: "eiacp",
@@ -664,22 +705,10 @@ export const CENTRES_DETAIL: CentreDetail[] = [
     name: "EIACP",
     fullName: "Environmental Information, Awareness, Capacity Building & Livelihood Programme",
     description:
-      "Environmental information, public awareness, capacity-building and livelihood initiatives.",
-  },
-  {
-    id: "ceppf",
-    code: "CEPPF",
-    name: "CEPPF",
-    fullName: "Centre for Economic Policy and Public Finance",
-    description:
-      "Research on economic policy, public finance, fiscal analysis and municipal finance.",
-  },
-  {
-    id: "jss-patna",
-    code: "JSS",
-    name: "JSS Patna",
-    fullName: "Jan Shikshan Sansthan, Patna",
-    description:
-      "Skill development, vocational training and adult education for underserved communities.",
+      "Environmental information, public awareness, capacity-building and livelihood initiatives on environment and climate.",
   },
 ];
+
+export const CENTRES_BY_ID: Record<string, CentreDetail> = Object.fromEntries(
+  CENTRES_DETAIL.map((c) => [c.id, c])
+);

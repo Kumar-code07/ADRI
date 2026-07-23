@@ -1,40 +1,36 @@
 import type { Metadata } from "next";
-import { PEOPLE } from "@/lib/content";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SampleNote } from "@/components/ui/SampleNote";
-import { PersonCard } from "@/components/cards/PersonCard";
-import { Reveal } from "@/components/ui/Reveal";
+import { PeopleExplorer } from "@/components/PeopleExplorer";
 
 export const metadata: Metadata = {
   title: "People",
   description:
-    "ADRI's faculty and researchers — each with a dedicated profile covering research areas, publications and contact details.",
+    "ADRI's people — academic staff, administrative staff, students and alumni, each with a dedicated profile.",
 };
 
-export default function PeoplePage() {
+export default function PeoplePage({
+  searchParams,
+}: {
+  searchParams: { group?: string };
+}) {
   return (
     <>
       <PageHero
-        eyebrow="About Us"
-        title="People"
-        lede="ADRI's faculty and researchers bring together deep expertise across health, climate, governance and livelihoods."
-        crumbs={[{ label: "Home", href: "/" }, { label: "About Us", href: "/about" }, { label: "People" }]}
+        eyebrow="People"
+        title="The people behind ADRI"
+        lede="Academic staff, administrative staff, students and alumni bringing together expertise across health, climate, governance and livelihoods."
+        crumbs={[{ label: "Home", href: "/" }, { label: "People" }]}
       />
       <div className="py-section">
         <SampleNote>
-          Researcher profiles shown here use sample data. Each active faculty member and
-          researcher will have an accurate, consent-based profile in the final build (BR-10).
+          Profiles shown here use sample data. Each active member of staff, student and alumnus
+          will have an accurate, consent-based profile in the final build (BR-10).
         </SampleNote>
 
         <Container className="mt-10">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PEOPLE.map((person, i) => (
-              <Reveal key={person.id} delay={i * 70}>
-                <PersonCard person={person} />
-              </Reveal>
-            ))}
-          </div>
+          <PeopleExplorer initialGroup={searchParams.group ?? ""} />
         </Container>
       </div>
     </>

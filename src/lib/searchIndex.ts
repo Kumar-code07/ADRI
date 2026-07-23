@@ -1,8 +1,7 @@
-import { PUBLICATIONS } from "./research";
+import { PUBLICATIONS } from "./knowledge-repository";
 import { BLOG_POSTS } from "./blogs";
 import { EVENTS } from "./events";
 import { PEOPLE, CENTRES_DETAIL } from "./content";
-import { DISTRICTS } from "./districts";
 
 export interface SearchDoc {
   title: string;
@@ -16,7 +15,7 @@ export const SEARCH_INDEX: SearchDoc[] = [
   ...PUBLICATIONS.map((p) => ({
     title: p.title,
     kind: p.type,
-    href: `/research/publications/${p.id}`,
+    href: `/knowledge-repository/publications/${p.id}`,
     text: `${p.abstract} ${p.theme} ${p.authors}`,
   })),
   ...BLOG_POSTS.map((b) => ({
@@ -40,14 +39,8 @@ export const SEARCH_INDEX: SearchDoc[] = [
   ...CENTRES_DETAIL.map((c) => ({
     title: c.name,
     kind: "Centre",
-    href: `/centres#${c.id}`,
+    href: `/centres/${c.id}`,
     text: `${c.fullName} ${c.description}`,
-  })),
-  ...DISTRICTS.map((d) => ({
-    title: d.name,
-    kind: "District",
-    href: `/where-we-work/${d.id}`,
-    text: `${d.description} ${d.focusAreas.join(" ")} ${d.programmes.join(" ")}`,
   })),
 ];
 

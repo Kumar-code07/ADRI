@@ -3,8 +3,8 @@ import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 
 const ACTIONS = [
-  { label: "Collaborate on research", href: "/research/collaborations" },
-  { label: "Explore publications", href: "/research/publications" },
+  { label: "Collaborate on research", href: "/knowledge-repository" },
+  { label: "Explore publications", href: "/knowledge-repository/publications" },
   { label: "Attend an event", href: "/events" },
   { label: "Contact ADRI", href: "/contact" },
 ];

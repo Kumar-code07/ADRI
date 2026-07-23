@@ -1,4 +1,4 @@
-import { publicationsByType, type PublicationType } from "@/lib/research";
+import { publicationsByType, type PublicationType } from "@/lib/knowledge-repository";
 import { PageHero } from "./ui/PageHero";
 import { Container } from "./ui/Container";
 import { PublicationCard } from "./cards/PublicationCard";
@@ -20,12 +20,12 @@ export function PublicationTypeListing({
   return (
     <>
       <PageHero
-        eyebrow="Research"
+        eyebrow="Knowledge Repository"
         title={title}
         lede={lede}
         crumbs={[
           { label: "Home", href: "/" },
-          { label: "Research", href: "/research" },
+          { label: "Knowledge Repository", href: "/knowledge-repository" },
           { label: title },
         ]}
       />
@@ -46,7 +46,7 @@ export function PublicationTypeListing({
         )}
 
         <div className="mt-12 flex justify-center">
-          <Button href="/research/publications" variant="secondary" withArrow>
+          <Button href="/knowledge-repository/publications" variant="secondary" withArrow>
             Browse all publications
           </Button>
         </div>

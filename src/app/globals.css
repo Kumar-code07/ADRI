@@ -4,7 +4,6 @@
 
 @layer base {
   :root {
-    --font-fraunces: "Fraunces", Georgia, serif;
     --font-inter: "Inter", system-ui, sans-serif;
   }
 

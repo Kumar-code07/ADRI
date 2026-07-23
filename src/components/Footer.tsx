@@ -4,6 +4,7 @@ import { Facebook, Linkedin, Youtube, MapPin, Phone, Mail } from "lucide-react";
 import { FOOTER_COLUMNS, SOCIAL_LINKS, CONTACT } from "@/lib/content";
 import { Container } from "./ui/Container";
 import { XIcon } from "./ui/XIcon";
+import { FooterNewsletter } from "./FooterNewsletter";
 
 const socialIcon = {
   facebook: Facebook,
@@ -16,7 +17,8 @@ export function Footer() {
   return (
     <footer className="bg-navy-texture text-navy-100">
       <Container className="py-16 lg:py-20">
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
+        <FooterNewsletter />
+        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
           {/* Brand */}
           <div className="max-w-sm">
             <div className="flex items-center gap-3">

@@ -94,7 +94,7 @@ export function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
-              href="/#featured-research"
+              href="/#knowledge-repository"
               className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-[0.95rem] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/15"
             >
               Explore research

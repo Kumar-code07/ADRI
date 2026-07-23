@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PUBLICATIONS } from "@/lib/research";
+import { PUBLICATIONS } from "@/lib/knowledge-repository";
 import { FilterBar, type FilterGroup } from "./ui/FilterBar";
 import { PublicationCard } from "./cards/PublicationCard";
 import { Reveal } from "./ui/Reveal";
 
-const TYPES = ["Policy Brief", "Research Report", "Working Paper", "Book", "Monograph", "Newsletter"];
+const TYPES = ["Policy Brief", "Research Report", "Research Paper", "Book", "Monograph", "Newsletter"];
 const THEMES = ["Health Systems", "Climate & Environment", "Governance", "Livelihoods", "Agriculture", "Education"];
 const YEARS = Array.from(new Set(PUBLICATIONS.map((p) => String(p.year)))).sort((a, b) => Number(b) - Number(a));
 

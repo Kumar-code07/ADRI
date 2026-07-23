@@ -47,8 +47,9 @@ const config: Config = {
         line: "#E1DED4", // Hairline borders
       },
       fontFamily: {
-        // Wired to next/font CSS variables in layout.tsx.
-        serif: ["var(--font-fraunces)", "Georgia", "serif"],
+        // Inter across the whole site. `serif` is kept as an alias mapping to
+        // Inter so existing `font-serif` usages need no changes.
+        serif: ["var(--font-inter)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       fontSize: {

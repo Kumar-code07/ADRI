@@ -6,11 +6,11 @@ import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const POPULAR = [
-  { label: "Publications", href: "/research/publications" },
-  { label: "Policy briefs", href: "/research/policy-briefs" },
+  { label: "Publications", href: "/knowledge-repository/publications" },
+  { label: "Policy briefs", href: "/knowledge-repository/policy-briefs" },
   { label: "Events", href: "/events" },
-  { label: "Researchers", href: "/people" },
-  { label: "Centres", href: "/centres" },
+  { label: "People", href: "/people" },
+  { label: "Verify certificate", href: "/verify-certificate" },
   { label: "Work with us", href: "/contact#work-with-us" },
 ];
 
