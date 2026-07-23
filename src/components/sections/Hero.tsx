@@ -20,9 +20,14 @@ export function Hero() {
 
   useEffect(() => {
     if (!playing) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduce) return;
-    timer.current = setInterval(() => setIndex((i) => (i + 1) % HERO_SLIDES.length), INTERVAL);
+    timer.current = setInterval(
+      () => setIndex((i) => (i + 1) % HERO_SLIDES.length),
+      INTERVAL,
+    );
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
@@ -31,7 +36,10 @@ export function Hero() {
   const slide = HERO_SLIDES[index];
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy" aria-label="Featured highlights">
+    <section
+      className="relative isolate overflow-hidden bg-navy"
+      aria-label="Featured highlights"
+    >
       {/* Slides */}
       <div className="absolute inset-0">
         {HERO_SLIDES.map((s, i) => (
@@ -39,7 +47,7 @@ export function Hero() {
             key={s.image}
             className={cn(
               "absolute inset-0 transition-opacity duration-1000 ease-out",
-              i === index ? "opacity-100" : "opacity-0"
+              i === index ? "opacity-100" : "opacity-0",
             )}
             aria-hidden={i !== index}
           >
@@ -51,7 +59,7 @@ export function Hero() {
               sizes="100vw"
               className={cn(
                 "object-cover object-center transition-transform duration-[7000ms] ease-out",
-                i === index ? "scale-105" : "scale-100"
+                i === index ? "scale-105" : "scale-100",
               )}
             />
           </div>
@@ -91,7 +99,10 @@ export function Hero() {
               className="group inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white shadow-lg transition-all hover:bg-forest-600 hover:shadow-xl"
             >
               {slide.ctaLabel}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </Link>
             <Link
               href="/#knowledge-repository"
@@ -111,9 +122,17 @@ export function Hero() {
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/90 transition-colors hover:bg-white/15"
               aria-label={playing ? "Pause slideshow" : "Play slideshow"}
             >
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              {playing ? (
+                <Pause className="h-4 w-4" />
+              ) : (
+                <Play className="h-4 w-4" />
+              )}
             </button>
-            <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
+            <div
+              className="flex items-center gap-2"
+              role="tablist"
+              aria-label="Choose slide"
+            >
               {HERO_SLIDES.map((s, i) => (
                 <button
                   key={s.image}
@@ -124,7 +143,9 @@ export function Hero() {
                   onClick={() => go(i)}
                   className={cn(
                     "h-1.5 rounded-full transition-all duration-300",
-                    i === index ? "w-8 bg-white" : "w-3 bg-white/40 hover:bg-white/70"
+                    i === index
+                      ? "w-8 bg-white"
+                      : "w-3 bg-white/40 hover:bg-white/70",
                   )}
                 />
               ))}
@@ -133,18 +154,20 @@ export function Hero() {
 
           <div className="flex items-center gap-8 text-white">
             <div>
-              <p className="font-serif text-3xl font-semibold leading-none">35+</p>
+              <p className="font-serif text-3xl font-semibold leading-none">
+                35+
+              </p>
               <p className="mt-1 text-xs uppercase tracking-[0.12em] text-navy-100/70">
                 Years of service
               </p>
             </div>
             <div className="h-10 w-px bg-white/20" aria-hidden />
-            <div>
+            {/* <div>
               <p className="font-serif text-3xl font-semibold leading-none">38</p>
               <p className="mt-1 text-xs uppercase tracking-[0.12em] text-navy-100/70">
                 Districts of Bihar
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
