@@ -114,7 +114,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                    "flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors",
                     isActive(item.href)
                       ? "text-forest"
                       : "text-ink/80 hover:text-navy",
@@ -189,33 +189,15 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-navy-50 hover:text-navy"
-              aria-label="Search the site"
-            >
-              <Search className="h-5 w-5" />
-            </button>
-
-            <Link
-              href="/contact#work-with-us"
-              className="hidden rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-800 md:inline-flex"
-            >
-              Work With Us
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy-50 xl:hidden"
-              aria-label="Open menu"
-              aria-expanded={mobileOpen}
-            >
-              <Menu className="h-6 w-6" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy-50 xl:hidden"
+            aria-label="Open menu"
+            aria-expanded={mobileOpen}
+          >
+            <Menu className="h-6 w-6" />
+          </button>
         </div>
       </header>
 
@@ -289,7 +271,9 @@ function MobileMenu({
                   <button
                     type="button"
                     onClick={() => {
-                      setExpanded((e) => (e === item.label ? null : item.label));
+                      setExpanded((e) =>
+                        e === item.label ? null : item.label,
+                      );
                       setExpandedChild(null);
                     }}
                     className={cn(

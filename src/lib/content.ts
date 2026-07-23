@@ -52,22 +52,32 @@ export const NAV: NavItem[] = [
     href: "/knowledge-repository",
     children: [
       { label: "Publications", href: "/knowledge-repository/publications" },
-      { label: "Research Papers", href: "/knowledge-repository/research-papers" },
+      {
+        label: "Research Papers",
+        href: "/knowledge-repository/research-papers",
+      },
       { label: "Reports", href: "/knowledge-repository/reports" },
       { label: "Policy Briefs", href: "/knowledge-repository/policy-briefs" },
-      { label: "Knowledge Resources", href: "/knowledge-repository/knowledge-resources" },
+      {
+        label: "Knowledge Resources",
+        href: "/knowledge-repository/knowledge-resources",
+      },
+      { label: "Gallery", href: "/gallery" },
+
       {
         label: "Archive",
         href: "/knowledge-repository/archive",
         children: [
-          { label: "ADRI Society", href: "/knowledge-repository/archive/society" },
+          {
+            label: "ADRI Society",
+            href: "/knowledge-repository/archive/society",
+          },
           {
             label: "Shaibal Gupta Memorial Lecture",
             href: "/knowledge-repository/archive/shaibal-gupta-memorial-lecture",
           },
         ],
       },
-      { label: "Gallery", href: "/gallery" },
     ],
   },
   {
@@ -75,9 +85,22 @@ export const NAV: NavItem[] = [
     href: "/people",
     children: [
       { label: "Academic Staff", href: "/people?group=Academic+Staff" },
-      { label: "Administrative Staff", href: "/people?group=Administrative+Staff" },
+      {
+        label: "Administrative Staff",
+        href: "/people?group=Administrative+Staff",
+      },
       { label: "Students", href: "/people?group=Students" },
       { label: "Alumni", href: "/people?group=Alumni" },
+    ],
+  },
+  {
+    label: "Training",
+    href: "/training",
+    children: [
+      { label: "Training Programmes", href: "/training#programmes" },
+      { label: "Internships", href: "/training#internships" },
+      { label: "Workshops & Short Courses", href: "/training#workshops" },
+      { label: "Verify Certificate", href: "/verify-certificate" },
     ],
   },
   { label: "Events", href: "/events" },
@@ -101,7 +124,10 @@ export const FOOTER_COLUMNS = [
     title: "Knowledge Repository",
     links: [
       { label: "Publications", href: "/knowledge-repository/publications" },
-      { label: "Research Papers", href: "/knowledge-repository/research-papers" },
+      {
+        label: "Research Papers",
+        href: "/knowledge-repository/research-papers",
+      },
       { label: "Reports", href: "/knowledge-repository/reports" },
       { label: "Policy Briefs", href: "/knowledge-repository/policy-briefs" },
     ],
@@ -109,7 +135,10 @@ export const FOOTER_COLUMNS = [
   {
     title: "Resources",
     links: [
-      { label: "Knowledge Resources", href: "/knowledge-repository/knowledge-resources" },
+      {
+        label: "Knowledge Resources",
+        href: "/knowledge-repository/knowledge-resources",
+      },
       { label: "Archive", href: "/knowledge-repository/archive" },
       { label: "Gallery", href: "/gallery" },
       { label: "Verify Certificate", href: "/verify-certificate" },
@@ -118,18 +147,32 @@ export const FOOTER_COLUMNS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" as const },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: "facebook" as const,
+  },
   { label: "X (Twitter)", href: "https://x.com/", icon: "twitter" as const },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" as const },
-  { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" as const },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    icon: "linkedin" as const,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/",
+    icon: "youtube" as const,
+  },
 ];
 
 export const CONTACT = {
   org: "Asian Development Research Institute",
-  address: "BSIDC Colony, Off Boring Patliputra Road, Patna 800 013, Bihar, India",
+  address:
+    "BSIDC Colony, Off Boring Patliputra Road, Patna 800 013, Bihar, India",
   phone: "+91 612 257 1212",
   email: "info@adriindia.org",
-  mapUrl: "https://maps.google.com/?q=Asian+Development+Research+Institute+Patna",
+  mapUrl:
+    "https://maps.google.com/?q=Asian+Development+Research+Institute+Patna",
 };
 
 /* ---------------------------------------------------------------------- Hero */
@@ -192,7 +235,10 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const ANNOUNCEMENTS = [
   { label: "Internship Course: AI & Research Methods", href: "/events" },
   { label: "Research Associate Vacancy", href: "/contact#careers" },
-  { label: "New Policy Brief Released", href: "/knowledge-repository/policy-briefs" },
+  {
+    label: "New Policy Brief Released",
+    href: "/knowledge-repository/policy-briefs",
+  },
 ];
 
 /* ------------------------------------------------------ Impact dashboard */
@@ -210,35 +256,40 @@ export const IMPACT_STATS: Stat[] = [
     value: 35,
     suffix: "+",
     label: "Years of Service",
-    description: "Decades of evidence-led research and public policy engagement.",
+    description:
+      "Decades of evidence-led research and public policy engagement.",
     icon: "calendar",
   },
   {
     value: 500,
     suffix: "+",
     label: "Research Projects Completed",
-    description: "Studies across development, agriculture, climate, health and livelihoods.",
+    description:
+      "Studies across development, agriculture, climate, health and livelihoods.",
     icon: "folder",
   },
   {
     value: 38,
     suffix: "",
     label: "Districts Covered",
-    description: "Field presence and research coverage across all districts of Bihar.",
+    description:
+      "Field presence and research coverage across all districts of Bihar.",
     icon: "map-pin",
   },
   {
     value: 1000,
     suffix: "+",
     label: "Publications Released",
-    description: "Reports, books, policy briefs, working papers and research publications.",
+    description:
+      "Reports, books, policy briefs, working papers and research publications.",
     icon: "book",
   },
   {
     value: 100,
     suffix: "+",
     label: "Policy Contributions",
-    description: "Supporting evidence-based policymaking and institutional dialogue.",
+    description:
+      "Supporting evidence-based policymaking and institutional dialogue.",
     icon: "landmark",
   },
 ];
@@ -256,42 +307,48 @@ export interface SpotlightItem {
 export const SPOTLIGHT: SpotlightItem[] = [
   {
     title: "Institutional Dialogue with Bihar Government",
-    description: "Evidence for policy: MoU signing and dialogue with state institutions.",
+    description:
+      "Evidence for policy: MoU signing and dialogue with state institutions.",
     cta: "Read publication",
     href: "/knowledge-repository/publications",
     image: "/assets/old-site/event-bihar-govt-mou-signing.jpg",
   },
   {
     title: "Recognition from the President of India",
-    description: "ADRI's contribution to development research honoured at the national level.",
+    description:
+      "ADRI's contribution to development research honoured at the national level.",
     cta: "Explore research",
     href: "/about#story",
     image: "/assets/old-site/event-president-kovind-award.jpg",
   },
   {
     title: "Climate Resilient Villages",
-    description: "Field-based learning on adaptation, resilience and community-centred planning.",
+    description:
+      "Field-based learning on adaptation, resilience and community-centred planning.",
     cta: "View focus area",
     href: "/#focus-areas",
     image: "/assets/old-site/event-climate-actions.jpg",
   },
   {
     title: "Public Health Systems",
-    description: "Research insights on accessible, equitable and evidence-led public health.",
+    description:
+      "Research insights on accessible, equitable and evidence-led public health.",
     cta: "View events",
     href: "/#focus-areas",
     image: "/assets/old-site/event-healthcare-education-workshop.jpg",
   },
   {
     title: "International Research Collaboration",
-    description: "Partnerships with institutions, government and civil society for development research.",
+    description:
+      "Partnerships with institutions, government and civil society for development research.",
     cta: "See partners",
     href: "/#sponsors",
     image: "/assets/old-site/event-iset-mou-roundtable-2018.jpg",
   },
   {
     title: "Knowledge Resources",
-    description: "Reports, policy briefs, books and research papers from ADRI's research centres.",
+    description:
+      "Reports, policy briefs, books and research papers from ADRI's research centres.",
     cta: "Visit library",
     href: "/knowledge-repository/knowledge-resources",
     image: "/assets/old-site/event-eiacp-medicinal-plants-book.jpg",
@@ -466,6 +523,59 @@ export const PEOPLE: Person[] = [
 
 /* --------------------------------------------------------- About (teaser) */
 
+/* ----------------------------------------------------------------- Training */
+
+export interface TrainingProgramme {
+  id: "programmes" | "internships" | "workshops";
+  eyebrow: string;
+  title: string;
+  description: string;
+  icon: "graduation" | "briefcase" | "presentation";
+  items: string[];
+}
+
+export const TRAINING: TrainingProgramme[] = [
+  {
+    id: "programmes",
+    eyebrow: "Training Programmes",
+    title: "Structured training in research & policy",
+    description:
+      "Multi-week programmes that build research, data and policy-analysis skills for students, early-career researchers and practitioners.",
+    icon: "graduation",
+    items: [
+      "AI & Research Methods for Public Health, Environment and Policy",
+      "Quantitative Methods & Survey Design",
+      "Policy Analysis & Evidence Communication",
+    ],
+  },
+  {
+    id: "internships",
+    eyebrow: "Internships",
+    title: "Research internships at ADRI",
+    description:
+      "Hands-on internships across ADRI's research centres, working alongside researchers on live field studies and analysis. Completed interns receive a verifiable certificate.",
+    icon: "briefcase",
+    items: [
+      "Summer & semester research internships",
+      "Mentorship from ADRI faculty",
+      "Downloadable, verifiable completion certificate",
+    ],
+  },
+  {
+    id: "workshops",
+    eyebrow: "Workshops & Short Courses",
+    title: "Workshops & short courses",
+    description:
+      "Focused workshops and short courses on tools, methods and thematic topics — held at ADRI Patna and online.",
+    icon: "presentation",
+    items: [
+      "Data tools & statistical software",
+      "Thematic workshops on climate, health and governance",
+      "Capacity-building for partner institutions",
+    ],
+  },
+];
+
 export const ABOUT_TEASER = {
   eyebrow: "About ADRI",
   title: "Evidence-led research for inclusive development",
@@ -492,10 +602,26 @@ export const ABOUT_STORY = {
     { year: "2026", label: "Statewide presence across all 38 districts" },
   ],
   values: [
-    { title: "Evidence first", description: "Every recommendation rests on rigorous, verifiable field research." },
-    { title: "Rooted locally", description: "Deep, district-level understanding of the communities we serve." },
-    { title: "Public dialogue", description: "Convening researchers, policymakers and citizens around shared problems." },
-    { title: "Inclusive development", description: "Work oriented toward equity, resilience and sustainability." },
+    {
+      title: "Evidence first",
+      description:
+        "Every recommendation rests on rigorous, verifiable field research.",
+    },
+    {
+      title: "Rooted locally",
+      description:
+        "Deep, district-level understanding of the communities we serve.",
+    },
+    {
+      title: "Public dialogue",
+      description:
+        "Convening researchers, policymakers and citizens around shared problems.",
+    },
+    {
+      title: "Inclusive development",
+      description:
+        "Work oriented toward equity, resilience and sustainability.",
+    },
   ],
 };
 
@@ -624,7 +750,10 @@ export const MEMORIAL_LECTURE = {
   intro:
     "The Shaibal Gupta Memorial Lecture is ADRI's flagship annual lecture, instituted in memory of Dr. Shaibal Gupta, the institute's founder Member Secretary. It is held each year on 21 June.",
   bio: "Dr. Shaibal Gupta (1953–2022) was an eminent economist and a leading commentator on Bihar's political economy and regional development. As ADRI's founder Member Secretary, he shaped the institute's identity as an independent, evidence-led research organisation. The memorial lecture invites distinguished scholars to reflect on development, governance and society — themes at the heart of his life's work.",
-  legacyEvent: { title: "Sharing Life and Legacy of Shaibal Gupta", date: "6 February 2021" },
+  legacyEvent: {
+    title: "Sharing Life and Legacy of Shaibal Gupta",
+    date: "6 February 2021",
+  },
   lectures: [
     {
       number: "Third",
@@ -639,14 +768,16 @@ export const MEMORIAL_LECTURE = {
       year: "2022",
       date: "21 June 2022",
       speaker: "Prof. Kaushik Basu",
-      affiliation: "Carl Marks Professor of International Studies, Cornell University, USA",
+      affiliation:
+        "Carl Marks Professor of International Studies, Cornell University, USA",
     },
     {
       number: "First",
       year: "2021",
       date: "21 June 2021",
       speaker: "Prof. Abhijit Vinayak Banerjee",
-      affiliation: "Nobel Laureate; Ford Foundation International Professor of Economics, MIT",
+      affiliation:
+        "Nobel Laureate; Ford Foundation International Professor of Economics, MIT",
     },
   ] as MemorialLecture[],
 };
@@ -664,17 +795,42 @@ export const FINANCIAL_INFORMATION = {
     {
       title: "Annual Audit Reports",
       note: "Audited accounts and activity reports",
-      items: ["2024–25", "2023–24", "2022–23", "2021–22", "2020–21", "2019–20", "2018–19", "2017–18"],
+      items: [
+        "2024–25",
+        "2023–24",
+        "2022–23",
+        "2021–22",
+        "2020–21",
+        "2019–20",
+        "2018–19",
+        "2017–18",
+      ],
     },
     {
       title: "FCRA Audited Accounts",
       note: "Foreign Contribution (Regulation) Act statements",
-      items: ["2024–25", "2023–24", "2022–23", "2021–22", "2020–21", "2019–20", "2018–19", "2017–18"],
+      items: [
+        "2024–25",
+        "2023–24",
+        "2022–23",
+        "2021–22",
+        "2020–21",
+        "2019–20",
+        "2018–19",
+        "2017–18",
+      ],
     },
     {
       title: "FCRA Quarterly Receipts",
       note: "Quarterly foreign-contribution receipts",
-      items: ["Jul–Sep 2022", "Apr–Jun 2022", "Jan–Mar 2022", "FY 2021 quarters", "FY 2020 quarters", "2016–2019 archive"],
+      items: [
+        "Jul–Sep 2022",
+        "Apr–Jun 2022",
+        "Jan–Mar 2022",
+        "FY 2021 quarters",
+        "FY 2020 quarters",
+        "2016–2019 archive",
+      ],
     },
   ] as FinancialGroup[],
 };
@@ -703,12 +859,13 @@ export const CENTRES_DETAIL: CentreDetail[] = [
     id: "eiacp",
     code: "EIACP",
     name: "EIACP",
-    fullName: "Environmental Information, Awareness, Capacity Building & Livelihood Programme",
+    fullName:
+      "Environmental Information, Awareness, Capacity Building & Livelihood Programme",
     description:
       "Environmental information, public awareness, capacity-building and livelihood initiatives on environment and climate.",
   },
 ];
 
 export const CENTRES_BY_ID: Record<string, CentreDetail> = Object.fromEntries(
-  CENTRES_DETAIL.map((c) => [c.id, c])
+  CENTRES_DETAIL.map((c) => [c.id, c]),
 );
