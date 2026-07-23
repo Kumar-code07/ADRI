@@ -31,7 +31,7 @@ export const SECONDARY_NAV = {
 export const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   {
-    label: "About",
+    label: "About Us",
     href: "/about",
     children: [
       { label: "Our Story", href: "/about#story" },
@@ -68,10 +68,10 @@ export const NAV: NavItem[] = [
         label: "Archive",
         href: "/knowledge-repository/archive",
         children: [
-          {
-            label: "ADRI Society",
-            href: "/knowledge-repository/archive/society",
-          },
+          // {
+          //   label: "ADRI Society",
+          //   href: "/knowledge-repository/archive/society",
+          // },
           {
             label: "Shaibal Gupta Memorial Lecture",
             href: "/knowledge-repository/archive/shaibal-gupta-memorial-lecture",
@@ -99,8 +99,8 @@ export const NAV: NavItem[] = [
     children: [
       { label: "Training Programmes", href: "/training#programmes" },
       { label: "Internships", href: "/training#internships" },
-      { label: "Workshops & Short Courses", href: "/training#workshops" },
-      { label: "Verify Certificate", href: "/verify-certificate" },
+      // { label: "Workshops & Short Courses", href: "/training#workshops" },
+      { label: "Certificate", href: "/verify-certificate" },
     ],
   },
   { label: "Events", href: "/events" },
