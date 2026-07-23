@@ -268,14 +268,14 @@ export const IMPACT_STATS: Stat[] = [
       "Studies across development, agriculture, climate, health and livelihoods.",
     icon: "folder",
   },
-  {
-    value: 38,
-    suffix: "",
-    label: "Districts Covered",
-    description:
-      "Field presence and research coverage across all districts of Bihar.",
-    icon: "map-pin",
-  },
+  // {
+  //   value: 38,
+  //   suffix: "",
+  //   label: "Districts Covered",
+  //   description:
+  //     "Field presence and research coverage across all districts of Bihar.",
+  //   icon: "map-pin",
+  // },
   {
     value: 1000,
     suffix: "+",
